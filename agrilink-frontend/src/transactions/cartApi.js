@@ -1,0 +1,2 @@
+import { apiRequest } from '../marketplace/apiClient.js';
+export const cartApi={get:()=>apiRequest('/cart'),add:(productId,quantity)=>apiRequest('/cart/items',{method:'POST',body:JSON.stringify({productId,quantity})}),update:(id,quantity)=>apiRequest(`/cart/items/${id}`,{method:'PATCH',body:JSON.stringify({quantity})}),remove:id=>apiRequest(`/cart/items/${id}`,{method:'DELETE'}),restore:id=>apiRequest(`/cart/items/${id}/restore`,{method:'POST'}),checkout:data=>apiRequest('/cart/checkout',{method:'POST',body:JSON.stringify(data)})};
